@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Pacifico&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+.hearts-bg span{
+    position:absolute;
+    color:rgba(255,255,255,0.6);
+    animation:float 8s linear infinite;
+    z-index:1;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:0}
+    to{transform:translateY(-120vh);opacity:1}
+}
+
+.container{
+    position:relative;
+    z-index:2;
+}
+
+/* SOBRE */
+.envelope{
+    width:260px;
+    height:170px;
+    background:#ff6f91;
+    border-radius:12px;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    width:0;height:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-top:90px solid #ff4f7b;
+    top:0;
+    left:0;
+    border-radius:12px;
+    transform-origin:top;
+    transition:0.8s;
+}
+
+.envelope.open::before{
+    transform:rotateX(180deg);
+}
+
+.envelope .text{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:20px;
+    font-family:'Pacifico',cursive;
+    pointer-events:none;
+}
+
+.card{
+    position:absolute;
+    width:240px;
+    min-height:160px;
+    background:#fff;
+    border-radius:12px;
+    padding:18px;
+    left:10px;
+    top:15px;
+    transform:translateY(0);
+    opacity:0;
+    transition:0.6s;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+}
+
+.card.show{
+    transform:translateY(-230px);
+    opacity:1;
+}
+
+.note{
+    display:none;
+    font-size:15px;
+    color:#e6396a;
+    line-height:1.5;
+}
+
+.note.active{
+    display:block;
+}
+
+.buttons{
+    margin-top:12px;
+}
+
+button{
+    border:none;
+    background:#ff6f91;
+    color:white;
+    padding:6px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.final{
+    display:none;
+    margin-top:10px;
+    color:#ff3d6e;
+    font-weight:500;
+    font-size:15px;
+}
+
+.answer-buttons{
+    display:none;
+    margin-top:12px;
+    justify-content:center;
+    gap:10px;
+}
+
+#yesBtn{background:#ff4d79;}
+
+#noBtn{
+    background:#bbb;
+    color:#333;
+    position:relative;
+}
+
+/* confeti y corazones emoji */
+.confetti, .big-heart{
+    position:fixed;
+    pointer-events:none;
+    animation:fall 3.5s linear forwards;
+    z-index:9999;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}
+    100%{transform:translateY(110vh) rotate(720deg);opacity:0;}
+}
+
+/* corazones con fotos (DOBLE de tamaño) */
+.photo-heart{
+    position:fixed;
+    width:160px;
+    height:160px;
+    background-size:cover;
+    background-position:center;
+    clip-path: polygon(
+        50% 90%,
+        0% 40%,
+        10% 15%,
+        25% 0%,
+        50% 15%,
+        75% 0%,
+        90% 15%,
+        100% 40%
+    );
+    animation:floatPhoto 4s ease-in forwards;
+    pointer-events:none;
+    z-index:9999;
+}
+
+@keyframes floatPhoto{
+    0%{transform:translateY(0) scale(0.6);opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-120vh) scale(1.1);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts-bg" id="bg"></div>
+
+<div class="container">
+
+<div class="envelope" id="envelope">
+    <div class="text">Ábreme 💌</div>
+
+    <div class="card" id="card">
+
+        <div class="note active">💗 Hace más de dos años que te conocí.</div>
+        <div class="note">💗 Nuestra historia ha sido difícil… hemos peleado, reído y llorado.</div>
+        <div class="note">💗 Y también hemos sido muy felices juntos.</div>
+        <div class="note">💗 A pesar del tiempo que ha pasado, yo te sigo amando cada día más.</div>
+        <div class="note">💗 Mucho más, realmente. Te amo como no tienes una idea.</div>
+        <div class="note">💌 Me gustaría preguntarte una cosa…</div>
+        <div class="note">💘 ¿Te gustaría ser mi San Valentín otro año más?</div>
+
+        <div class="answer-buttons" id="answers">
+            <button id="yesBtn">Sí 💖</button>
+            <button id="noBtn">No 🙈</button>
+        </div>
+
+        <div class="final" id="final">
+            Gracias por dejarme seguir amándote y ser feliz a tu lado.<br>
+            Te amo mucho mi vida preciosa 💞
+        </div>
+
+        <div class="buttons">
+            <button id="next">Siguiente 💗</button>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+<script>
+// corazones flotando de fondo (TRIPLE de tamaño)
+const bg=document.getElementById("bg");
+for(let i=0;i<22;i++){
+    const s=document.createElement("span");
+    s.textContent="❤";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=5+Math.random()*6+"s";
+
+    // antes era aprox 14–32px, ahora es el triple
+    s.style.fontSize=(42+Math.random()*54)+"px";
+
+    bg.appendChild(s);
+}
+
+const envelope=document.getElementById("envelope");
+const card=document.getElementById("card");
+const notes=document.querySelectorAll(".note");
+const next=document.getElementById("next");
+const answers=document.getElementById("answers");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const final=document.getElementById("final");
+const music=document.getElementById("music");
+
+let opened=false;
+let index=0;
+
+answers.style.display="none";
+
+envelope.addEventListener("click",()=>{
+    if(opened) return;
+    opened=true;
+
+    music.play().catch(()=>{});
+
+    envelope.classList.add("open");
+    setTimeout(()=>card.classList.add("show"),300);
+});
+
+next.addEventListener("click",()=>{
+    notes[index].classList.remove("active");
+    index++;
+
+    if(index<notes.length){
+        notes[index].classList.add("active");
+
+        if(index===notes.length-1){
+            next.style.display="none";
+            answers.style.display="flex";
+        }
+    }
+});
+
+yesBtn.addEventListener("click",()=>{
+
+    if(notes[index]) notes[index].classList.remove("active");
+
+    answers.style.display="none";
+    final.style.display="block";
+
+    launchConfetti();
+    launchPhotoHearts();
+});
+
+noBtn.addEventListener("mousedown",()=>{
+    const r=card.getBoundingClientRect();
+    noBtn.style.position="fixed";
+    noBtn.style.left=(r.left+Math.random()*(r.width-noBtn.offsetWidth))+"px";
+    noBtn.style.top=(r.top+Math.random()*(r.height-noBtn.offsetHeight))+"px";
+});
+
+function launchConfetti(){
+
+    const colors=["#ff4d6d","#ffd166","#06d6a0","#4cc9f0","#c77dff"];
+
+    for(let i=0;i<120;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.width="6px";
+        c.style.height="10px";
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+        c.style.borderRadius="2px";
+        c.style.animationDuration=2.5+Math.random()*2+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4500);
+    }
+
+    for(let i=0;i<35;i++){
+        const h=document.createElement("div");
+        h.className="big-heart";
+        h.textContent="💖";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=32+Math.random()*28+"px";
+        h.style.animationDuration=3+Math.random()*2+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4500);
+    }
+}
+
+function launchPhotoHearts(){
+
+    const photos=[
+        "novia1.jpeg",
+        "novia2.jpeg",
+        "novia3.jpeg",
+        "novia4.jpeg"
+    ];
+
+    for(let i=0;i<16;i++){
+
+        const h=document.createElement("div");
+        h.className="photo-heart";
+
+        const img=photos[Math.floor(Math.random()*photos.length)];
+        h.style.backgroundImage=`url('${img}')`;
+
+        h.style.left=Math.random()*100+"vw";
+        h.style.bottom="-160px";
+        h.style.animationDuration=(3+Math.random()*2)+"s";
+
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
